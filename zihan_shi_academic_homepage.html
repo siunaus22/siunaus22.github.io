@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light" data-accent="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zihan Shi — Software Engineering @ NUAA</title>
+  <meta name="description" content="Personal academic homepage of Zihan Shi, Undergraduate Freshman in Software Engineering at Nanjing University of Aeronautics and Astronautics (NUAA)." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display/Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Material Symbols Rounded -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            'm3-md': '16px',
+            'm3-lg': '24px',
+            'm3-xl': '28px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Material Design 3 (Material You) Design Tokens
+       Supports 4 Tonal Palettes (Blue, Sage Green, Lavender, Terracotta)
+       across both Light and Dark themes.
+       ========================================================================== */
+
+    /* --- 1. GOOGLE BLUE (Default) --- */
+    :root,
+    [data-theme="light"][data-accent="blue"] {
+      --md-sys-color-primary: #0b57d0;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #d3e3fd;
+      --md-sys-color-on-primary-container: #041e49;
+      --md-sys-color-secondary: #535f70;
+      --md-sys-color-secondary-container: #d7e3f7;
+      --md-sys-color-on-secondary-container: #101c2b;
+      --md-sys-color-tertiary-container: #f2daff;
+      --md-sys-color-on-tertiary-container: #251431;
+      --md-sys-color-surface: #f8f9fc;
+      --md-sys-color-surface-container-low: #f2f4f8;
+      --md-sys-color-surface-container: #eceff5;
+      --md-sys-color-surface-container-high: #e5e9f0;
+      --md-sys-color-on-surface: #191c20;
+      --md-sys-color-on-surface-variant: #44474e;
+      --md-sys-color-outline: #74777f;
+      --md-sys-color-outline-variant: #c4c6d0;
+      --md-sys-color-inverse-surface: #2e3036;
+      --md-sys-color-inverse-on-surface: #eff0f7;
+      --md-sys-color-surface-tint: rgba(11, 87, 208, 0.08);
+    }
+
+    [data-theme="dark"][data-accent="blue"] {
+      --md-sys-color-primary: #a8c7fa;
+      --md-sys-color-on-primary: #062e6f;
+      --md-sys-color-primary-container: #0842a0;
+      --md-sys-color-on-primary-container: #d3e3fd;
+      --md-sys-color-secondary: #bbc7db;
+      --md-sys-color-secondary-container: #3b4858;
+      --md-sys-color-on-secondary-container: #d7e3f7;
+      --md-sys-color-tertiary-container: #523f5f;
+      --md-sys-color-on-tertiary-container: #f2daff;
+      --md-sys-color-surface: #111318;
+      --md-sys-color-surface-container-low: #191c20;
+      --md-sys-color-surface-container: #1d2024;
+      --md-sys-color-surface-container-high: #282a2f;
+      --md-sys-color-on-surface: #e2e2e9;
+      --md-sys-color-on-surface-variant: #c4c6d0;
+      --md-sys-color-outline: #8e9099;
+      --md-sys-color-outline-variant: #44474e;
+      --md-sys-color-inverse-surface: #e2e2e9;
+      --md-sys-color-inverse-on-surface: #2e3036;
+      --md-sys-color-surface-tint: rgba(168, 199, 250, 0.1);
+    }
+
+    /* --- 2. SAGE GREEN --- */
+    [data-theme="light"][data-accent="green"] {
+      --md-sys-color-primary: #2d6a4f;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #b7e4c7;
+      --md-sys-color-on-primary-container: #082d1d;
+      --md-sys-color-secondary: #4f6356;
+      --md-sys-color-secondary-container: #d2e8d8;
+      --md-sys-color-on-secondary-container: #0c1f15;
+      --md-sys-color-tertiary-container: #c2e7ef;
+      --md-sys-color-on-tertiary-container: #001f24;
+      --md-sys-color-surface: #f7faf7;
+      --md-sys-color-surface-container-low: #f1f5f1;
+      --md-sys-color-surface-container: #ebefeb;
+      --md-sys-color-surface-container-high: #e5eae5;
+      --md-sys-color-on-surface: #181d19;
+      --md-sys-color-on-surface-variant: #414942;
+      --md-sys-color-outline: #717972;
+      --md-sys-color-outline-variant: #c1c9c1;
+      --md-sys-color-inverse-surface: #2d322e;
+      --md-sys-color-inverse-on-surface: #eef2ee;
+      --md-sys-color-surface-tint: rgba(45, 106, 79, 0.08);
+    }
+
+    [data-theme="dark"][data-accent="green"] {
+      --md-sys-color-primary: #95d5b2;
+      --md-sys-color-on-primary: #0a3824;
+      --md-sys-color-primary-container: #1b4332;
+      --md-sys-color-on-primary-container: #b7e4c7;
+      --md-sys-color-secondary: #b6ccbc;
+      --md-sys-color-secondary-container: #384b3f;
+      --md-sys-color-on-secondary-container: #d2e8d8;
+      --md-sys-color-tertiary-container: #244c54;
+      --md-sys-color-on-tertiary-container: #c2e7ef;
+      --md-sys-color-surface: #101411;
+      --md-sys-color-surface-container-low: #181d19;
+      --md-sys-color-surface-container: #1c211d;
+      --md-sys-color-surface-container-high: #262b27;
+      --md-sys-color-on-surface: #e0e4df;
+      --md-sys-color-on-surface-variant: #c1c9c1;
+      --md-sys-color-outline: #8b938b;
+      --md-sys-color-outline-variant: #414942;
+      --md-sys-color-inverse-surface: #e0e4df;
+      --md-sys-color-inverse-on-surface: #2d322e;
+      --md-sys-color-surface-tint: rgba(149, 213, 178, 0.1);
+    }
+
+    /* --- 3. LAVENDER --- */
+    [data-theme="light"][data-accent="lavender"] {
+      --md-sys-color-primary: #6750a4;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #eaddff;
+      --md-sys-color-on-primary-container: #21005d;
+      --md-sys-color-secondary: #625b71;
+      --md-sys-color-secondary-container: #e8def8;
+      --md-sys-color-on-secondary-container: #1d192b;
+      --md-sys-color-tertiary-container: #ffd8e4;
+      --md-sys-color-on-tertiary-container: #31111d;
+      --md-sys-color-surface: #fdf8ff;
+      --md-sys-color-surface-container-low: #f7f2fa;
+      --md-sys-color-surface-container: #f3edf7;
+      --md-sys-color-surface-container-high: #ece6f0;
+      --md-sys-color-on-surface: #1d1b20;
+      --md-sys-color-on-surface-variant: #49454f;
+      --md-sys-color-outline: #79747e;
+      --md-sys-color-outline-variant: #cac4d0;
+      --md-sys-color-inverse-surface: #322f35;
+      --md-sys-color-inverse-on-surface: #f5eff7;
+      --md-sys-color-surface-tint: rgba(103, 80, 164, 0.08);
+    }
+
+    [data-theme="dark"][data-accent="lavender"] {
+      --md-sys-color-primary: #d0bcff;
+      --md-sys-color-on-primary: #381e72;
+      --md-sys-color-primary-container: #4f378b;
+      --md-sys-color-on-primary-container: #eaddff;
+      --md-sys-color-secondary: #ccc2dc;
+      --md-sys-color-secondary-container: #4a4458;
+      --md-sys-color-on-secondary-container: #e8def8;
+      --md-sys-color-tertiary-container: #633b48;
+      --md-sys-color-on-tertiary-container: #ffd8e4;
+      --md-sys-color-surface: #141218;
+      --md-sys-color-surface-container-low: #1d1b20;
+      --md-sys-color-surface-container: #211f26;
+      --md-sys-color-surface-container-high: #2b2930;
+      --md-sys-color-on-surface: #e6e0e9;
+      --md-sys-color-on-surface-variant: #cac4d0;
+      --md-sys-color-outline: #938f99;
+      --md-sys-color-outline-variant: #49454f;
+      --md-sys-color-inverse-surface: #e6e0e9;
+      --md-sys-color-inverse-on-surface: #322f35;
+      --md-sys-color-surface-tint: rgba(208, 188, 255, 0.1);
+    }
+
+    /* --- 4. TERRACOTTA --- */
+    [data-theme="light"][data-accent="terracotta"] {
+      --md-sys-color-primary: #9c4221;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #ffdbd0;
+      --md-sys-color-on-primary-container: #390c00;
+      --md-sys-color-secondary: #77574d;
+      --md-sys-color-secondary-container: #ffdbd0;
+      --md-sys-color-on-secondary-container: #2c150e;
+      --md-sys-color-tertiary-container: #f5e1a7;
+      --md-sys-color-on-tertiary-container: #231b00;
+      --md-sys-color-surface: #fff8f6;
+      --md-sys-color-surface-container-low: #fef1ec;
+      --md-sys-color-surface-container: #f8ebe6;
+      --md-sys-color-surface-container-high: #f2e5e0;
+      --md-sys-color-on-surface: #231917;
+      --md-sys-color-on-surface-variant: #53433f;
+      --md-sys-color-outline: #85736e;
+      --md-sys-color-outline-variant: #d8c2bc;
+      --md-sys-color-inverse-surface: #392e2b;
+      --md-sys-color-inverse-on-surface: #ffede8;
+      --md-sys-color-surface-tint: rgba(156, 66, 33, 0.08);
+    }
+
+    [data-theme="dark"][data-accent="terracotta"] {
+      --md-sys-color-primary: #ffb59d;
+      --md-sys-color-on-primary: #5e1700;
+      --md-sys-color-primary-container: #7d2c0d;
+      --md-sys-color-on-primary-container: #ffdbd0;
+      --md-sys-color-secondary: #e7bdb0;
+      --md-sys-color-secondary-container: #5d4037;
+      --md-sys-color-on-secondary-container: #ffdbd0;
+      --md-sys-color-tertiary-container: #534619;
+      --md-sys-color-on-tertiary-container: #f5e1a7;
+      --md-sys-color-surface: #1a110f;
+      --md-sys-color-surface-container-low: #231917;
+      --md-sys-color-surface-container: #271d1b;
+      --md-sys-color-surface-container-high: #322825;
+      --md-sys-color-on-surface: #f1dfda;
+      --md-sys-color-on-surface-variant: #d8c2bc;
+      --md-sys-color-outline: #a08c87;
+      --md-sys-color-outline-variant: #53433f;
+      --md-sys-color-inverse-surface: #f1dfda;
+      --md-sys-color-inverse-on-surface: #392e2b;
+      --md-sys-color-surface-tint: rgba(255, 181, 157, 0.1);
+    }
+
+    /* ==========================================================================
+       Base & Material 3 Component Utilities
+       ========================================================================== */
+    body {
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .m3-surface-low {
+      background-color: var(--md-sys-color-surface-container-low);
+    }
+    .m3-surface {
+      background-color: var(--md-sys-color-surface-container);
+    }
+    .m3-surface-high {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+    .m3-text-variant {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .m3-border {
+      border-color: var(--md-sys-color-outline-variant);
+    }
+
+    /* Top App Bar translucent backdrop */
+    .m3-app-bar {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
+    }
+
+    /* M3 Filled Button */
+    .m3-btn-filled {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .m3-btn-filled:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .m3-btn-filled:active {
+      transform: scale(0.98);
+    }
+
+    /* M3 Filled Tonal Button */
+    .m3-btn-tonal {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .m3-btn-tonal:hover {
+      filter: brightness(0.96);
+    }
+    [data-theme="dark"] .m3-btn-tonal:hover {
+      filter: brightness(1.1);
+    }
+    .m3-btn-tonal:active {
+      transform: scale(0.98);
+    }
+
+    /* M3 Outlined Button */
+    .m3-btn-outlined {
+      background-color: transparent;
+      color: var(--md-sys-color-primary);
+      border: 1px solid var(--md-sys-color-outline);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .m3-btn-outlined:hover {
+      background-color: var(--md-sys-color-surface-tint);
+    }
+    .m3-btn-outlined:active {
+      transform: scale(0.98);
+    }
+
+    /* M3 Card Hover State Layer */
+    .m3-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .m3-card:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+    }
+
+    /* M3 Tonal Chip */
+    .m3-chip {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .m3-chip:hover {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* Accent Swatch Active Ring */
+    .swatch-btn {
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+    .swatch-btn[aria-pressed="true"] {
+      outline: 2px solid var(--md-sys-color-on-surface);
+      outline-offset: 2px;
+    }
+
+    /* M3 Snackbar Animation */
+    #m3-snackbar {
+      background-color: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      transform: translate(-50%, 140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
+    }
+    #m3-snackbar.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body class="font-sans min-h-screen flex flex-col selection:bg-[var(--md-sys-color-primary-container)] selection:text-[var(--md-sys-color-on-primary-container)]">
+
+  <!-- ========================================================================
+       TOP APP BAR (Sticky, Tonal Translucent Surface)
+       ======================================================================== -->
+  <header class="m3-app-bar sticky top-0 z-40 w-full">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+      <!-- Brand / Home Link -->
+      <a href="#about" class="font-display font-bold text-lg tracking-tight flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--md-sys-color-primary);"></span>
+        <span>Zihan Shi</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#about" class="px-3.5 py-2 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)] hover:text-[var(--md-sys-color-on-surface)] transition-colors">About</a>
+        <a href="#interests" class="px-3.5 py-2 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)] hover:text-[var(--md-sys-color-on-surface)] transition-colors">Interests</a>
+        <a href="#projects" class="px-3.5 py-2 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)] hover:text-[var(--md-sys-color-on-surface)] transition-colors">Projects</a>
+        <a href="#education" class="px-3.5 py-2 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)] hover:text-[var(--md-sys-color-on-surface)] transition-colors">Education</a>
+      </nav>
+
+      <!-- Material You Theme Controls (Accent Picker + Light/Dark Toggle) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 4 Material You Tonal Palettes -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full m3-surface-low border m3-border" role="group" aria-label="Select accent color">
+          <button type="button" data-set-accent="blue" aria-label="Google Blue theme" aria-pressed="true"
+            class="swatch-btn w-4 h-4 rounded-full bg-[#0b57d0]" title="Google Blue"></button>
+          <button type="button" data-set-accent="green" aria-label="Sage Green theme" aria-pressed="false"
+            class="swatch-btn w-4 h-4 rounded-full bg-[#2d6a4f]" title="Sage Green"></button>
+          <button type="button" data-set-accent="lavender" aria-label="Lavender theme" aria-pressed="false"
+            class="swatch-btn w-4 h-4 rounded-full bg-[#6750a4]" title="Lavender"></button>
+          <button type="button" data-set-accent="terracotta" aria-label="Terracotta theme" aria-pressed="false"
+            class="swatch-btn w-4 h-4 rounded-full bg-[#9c4221]" title="Terracotta"></button>
+        </div>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="w-10 h-10 rounded-full flex items-center justify-center m3-surface-low border m3-border hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors">
+          <span id="theme-icon" class="material-symbols-rounded text-[20px]">dark_mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Nav Bar -->
+    <nav aria-label="Mobile Navigation" class="md:hidden flex items-center justify-around px-3 py-1.5 border-t border-[var(--md-sys-color-outline-variant)]/40 text-xs font-medium">
+      <a href="#about" class="px-3 py-1.5 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)]">About</a>
+      <a href="#interests" class="px-3 py-1.5 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)]">Interests</a>
+      <a href="#projects" class="px-3 py-1.5 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)]">Projects</a>
+      <a href="#education" class="px-3 py-1.5 rounded-full m3-text-variant hover:bg-[var(--md-sys-color-surface-container-high)]">Education</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- 1. HERO / PROFILE CARD (28px M3 Tonal Surface Container) -->
+    <section id="about" class="scroll-mt-24">
+      <div class="rounded-m3-xl p-6 sm:p-10 m3-surface border m3-border/50">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
+
+          <!-- ================================================================
+               AVATAR PLACEHOLDER
+               HOW TO ADD YOUR PHOTO:
+               1. Place your photo (e.g., avatar.jpg) in the same folder as index.html.
+               2. Replace the entire <div id="avatar-placeholder">...</div> block below with:
+                  <img src="avatar.jpg" alt="Zihan Shi"
+                       class="w-24 h-24 sm:w-28 sm:h-28 rounded-[28px] object-cover border-2 border-[var(--md-sys-color-primary-container)] shrink-0" />
+               ================================================================ -->
+          <img src="sora.jpg" alt="Zihan Shi"
+                       class="w-24 h-24 sm:w-28 sm:h-28 rounded-[28px] object-cover border-2 border-[var(--md-sys-color-primary-container)] shrink-0" />
+            <!-- Subtle status / explorer badge -->
+            <div class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full flex items-center justify-center border-2"
+                 style="background-color: var(--md-sys-color-surface); border-color: var(--md-sys-color-surface-container); color: var(--md-sys-color-primary);"
+                 title="Undergraduate Explorer">
+              <span class="material-symbols-rounded text-[18px]">explore</span>
+            </div>
+          </div>
+
+          <!-- Profile Info -->
+          <div class="space-y-2.5 flex-1">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
+                 style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+              <span class="material-symbols-rounded text-[15px]">school</span>
+              <span>Undergraduate Freshman · NUAA</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
+              Zihan Shi
+            </h1>
+
+            <p class="text-sm sm:text-base font-medium m3-text-variant leading-relaxed">
+              Software Engineering, College of Computer Science and Technology<br class="hidden sm:inline" />
+              Nanjing University of Aeronautics and Astronautics (NUAA)
+            </p>
+          </div>
+        </div>
+
+        <!-- Bio / Tagline -->
+        <div class="mt-6 pt-6 border-t border-[var(--md-sys-color-outline-variant)]/50 space-y-3">
+          <p class="font-display font-semibold text-base sm:text-lg" style="color: var(--md-sys-color-primary);">
+            “An explorer dedicated to putting knowledge into practice.”
+          </p>
+          <p class="text-sm sm:text-base m3-text-variant leading-relaxed max-w-3xl">
+            I am a freshman majoring in Software Engineering at Nanjing University of Aeronautics and Astronautics.
+            I enjoy bridging computer science fundamentals with real-world building, and actively exploring practical AI tools and workflows to solve everyday engineering problems.
+          </p>
+        </div>
+
+        <!-- M3 Pill Action Buttons -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="mailto:siunaus922@gmail.com"
+             class="m3-btn-filled inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium">
+            <span class="material-symbols-rounded text-[18px]">mail</span>
+            <span>Email Me</span>
+          </a>
+
+          <button id="copy-email-btn" type="button"
+             class="m3-btn-tonal inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium">
+            <span class="material-symbols-rounded text-[18px]">content_copy</span>
+            <span>Copy Email</span>
+          </button>
+
+          <a href="https://github.com/siunaus22" target="_blank" rel="noopener noreferrer"
+             class="m3-btn-outlined inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium">
+            <span class="material-symbols-rounded text-[18px]">code</span>
+            <span>GitHub (@siunaus22)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FOCUS & INTERESTS SECTION -->
+    <section id="interests" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-rounded text-[24px]" style="color: var(--md-sys-color-primary);">interests</span>
+        <h2 class="font-display font-bold text-2xl tracking-tight">Focus &amp; Interests</h2>
+      </div>
+
+      <!-- 2-Column M3 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Card 1: Software Engineering -->
+        <article class="m3-card rounded-m3-lg p-6 space-y-3">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center"
+               style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+            <span class="material-symbols-rounded text-[24px]">terminal</span>
+          </div>
+          <h3 class="font-display font-bold text-lg">Software Engineering</h3>
+          <p class="text-sm m3-text-variant leading-relaxed">
+            Designing and building clean, reliable, and practical software, turning foundational computer science concepts into working tools.
+          </p>
+        </article>
+
+        <!-- Card 2: Applied AI & Workflows -->
+        <article class="m3-card rounded-m3-lg p-6 space-y-3">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center"
+               style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+            <span class="material-symbols-rounded text-[24px]">auto_awesome</span>
+          </div>
+          <h3 class="font-display font-bold text-lg">Applied AI &amp; Workflows</h3>
+          <p class="text-sm m3-text-variant leading-relaxed">
+            Exploring effective ways to leverage AI models, agents, and modern tooling to accelerate learning, coding, and everyday problem-solving.
+          </p>
+        </article>
+      </div>
+
+      <!-- M3 Tonal Chips -->
+      <div class="flex flex-wrap gap-2 pt-1" aria-label="Topic tags">
+        <span class="m3-chip px-3.5 py-1.5 rounded-full text-xs font-medium">Software Design</span>
+        <span class="m3-chip px-3.5 py-1.5 rounded-full text-xs font-medium">AI Tooling</span>
+        <span class="m3-chip px-3.5 py-1.5 rounded-full text-xs font-medium">Systems &amp; Code</span>
+        <span class="m3-chip px-3.5 py-1.5 rounded-full text-xs font-medium">Open Source</span>
+        <span class="m3-chip px-3.5 py-1.5 rounded-full text-xs font-medium">Hands-on Learning</span>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED PROJECTS SECTION -->
+    <section id="projects" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-rounded text-[24px]" style="color: var(--md-sys-color-primary);">folder_code</span>
+          <h2 class="font-display font-bold text-2xl tracking-tight">Selected Projects</h2>
+        </div>
+        <a href="https://github.com/siunaus22?tab=repositories" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1 text-sm font-medium hover:underline"
+           style="color: var(--md-sys-color-primary);">
+          <span>View all repositories</span>
+          <span class="material-symbols-rounded text-[18px]">arrow_outward</span>
+        </a>
+      </div>
+
+      <!-- ====================================================================
+           PROJECT CARDS (Ready-to-Customize Templates)
+           HOW TO UPDATE:
+           1. Replace "Project Title 01" with your repository name.
+           2. Update the description and tech tags.
+           3. Change the href URL to your specific GitHub repository link.
+           ==================================================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+        <!-- Project Template 01 -->
+        <article class="m3-card rounded-m3-lg p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium"
+                    style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+                <span class="material-symbols-rounded text-[14px]">construction</span>
+                Template / Coming Soon
+              </span>
+              <span class="material-symbols-rounded m3-text-variant text-[20px]">deployed_code</span>
+            </div>
+            <h3 class="font-display font-bold text-lg">Project Title 01 — Featured Work</h3>
+            <p class="text-sm m3-text-variant leading-relaxed">
+              A placeholder for your upcoming flagship software engineering project. Summarize the problem it solves, your technical approach, and key outcomes here.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--md-sys-color-outline-variant)]/40">
+            <span class="text-xs font-medium m3-text-variant">Software Engineering</span>
+            <a href="https://github.com/siunaus22?tab=repositories" target="_blank" rel="noopener noreferrer"
+               class="m3-btn-tonal inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium">
+              <span>Explore on GitHub</span>
+              <span class="material-symbols-rounded text-[15px]">open_in_new</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project Template 02 -->
+        <article class="m3-card rounded-m3-lg p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium"
+                    style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+                <span class="material-symbols-rounded text-[14px]">science</span>
+                Template / Coming Soon
+              </span>
+              <span class="material-symbols-rounded m3-text-variant text-[20px]">neurology</span>
+            </div>
+            <h3 class="font-display font-bold text-lg">Project Title 02 — AI / Tooling Experiment</h3>
+            <p class="text-sm m3-text-variant leading-relaxed">
+              A placeholder for an applied AI workflow, developer utility, or open-source experiment. Highlight the tools used and how it improves productivity.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--md-sys-color-outline-variant)]/40">
+            <span class="text-xs font-medium m3-text-variant">Applied AI</span>
+            <a href="https://github.com/siunaus22?tab=repositories" target="_blank" rel="noopener noreferrer"
+               class="m3-btn-tonal inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium">
+              <span>Explore on GitHub</span>
+              <span class="material-symbols-rounded text-[15px]">open_in_new</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. EDUCATION SECTION -->
+    <section id="education" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-rounded text-[24px]" style="color: var(--md-sys-color-primary);">history_edu</span>
+        <h2 class="font-display font-bold text-2xl tracking-tight">Education</h2>
+      </div>
+
+      <div class="m3-card rounded-m3-lg p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+               style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+            <span class="material-symbols-rounded text-[24px]">account_balance</span>
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-lg leading-snug">
+              Nanjing University of Aeronautics and Astronautics (NUAA)
+            </h3>
+            <p class="text-sm font-medium" style="color: var(--md-sys-color-primary);">
+              B.Eng. in Software Engineering
+            </p>
+            <p class="text-sm m3-text-variant">
+              College of Computer Science and Technology · Undergraduate Freshman
+            </p>
+          </div>
+        </div>
+        <div class="sm:text-right shrink-0">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-high m3-text-variant">
+            2026 – Present
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="w-full border-t border-[var(--md-sys-color-outline-variant)]/50 mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm m3-text-variant">
+      <p>© 2026 Zihan Shi · Built with Material Design 3</p>
+      <div class="flex items-center gap-2">
+        <a href="mailto:siunaus922@gmail.com" aria-label="Send email to Zihan Shi"
+           class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors"
+           title="siunaus922@gmail.com">
+          <span class="material-symbols-rounded text-[19px]">mail</span>
+        </a>
+        <a href="https://github.com/siunaus22" target="_blank" rel="noopener noreferrer" aria-label="Zihan Shi on GitHub"
+           class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors"
+           title="github.com/siunaus22">
+          <span class="material-symbols-rounded text-[19px]">code</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MATERIAL 3 SNACKBAR (Notification for Copy Email)
+       ======================================================================== -->
+  <div id="m3-snackbar" role="status" aria-live="polite"
+       class="fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium max-w-[90vw]">
+    <span class="material-symbols-rounded text-[18px]">check_circle</span>
+    <span id="snackbar-text">Email copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE SCRIPTS (Theme Persistence, Accent Picker, Copy Email)
+       ======================================================================== -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const swatchButtons = document.querySelectorAll('[data-set-accent]');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const snackbar = document.getElementById('m3-snackbar');
+      const snackbarText = document.getElementById('snackbar-text');
+      const EMAIL_ADDRESS = 'siunaus922@gmail.com';
+
+      let snackbarTimeout = null;
+
+      // Show Material 3 Snackbar
+      function showSnackbar(message) {
+        snackbarText.textContent = message;
+        snackbar.classList.add('show');
+        clearTimeout(snackbarTimeout);
+        snackbarTimeout = setTimeout(() => {
+          snackbar.classList.remove('show');
+        }, 2800);
+      }
+
+      // Apply Theme (Light / Dark)
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        try {
+          localStorage.setItem('m3-theme', theme);
+        } catch (e) {}
+      }
+
+      // Apply Accent Color
+      function applyAccent(accent) {
+        htmlEl.setAttribute('data-accent', accent);
+        swatchButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-set-accent') === accent;
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+        try {
+          localStorage.setItem('m3-accent', accent);
+        } catch (e) {}
+      }
+
+      // Initialize saved preferences or system preference
+      let savedTheme = null;
+      let savedAccent = null;
+      try {
+        savedTheme = localStorage.getItem('m3-theme');
+        savedAccent = localStorage.getItem('m3-accent');
+      } catch (e) {}
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
+
+      if (savedAccent && ['blue', 'green', 'lavender', 'terracotta'].includes(savedAccent)) {
+        applyAccent(savedAccent);
+      } else {
+        applyAccent('blue');
+      }
+
+      // Toggle Light / Dark Mode
+      themeToggleBtn.addEventListener('click', () => {
+        const current = htmlEl.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Accent Swatch Clicks
+      swatchButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const accent = btn.getAttribute('data-set-accent');
+          applyAccent(accent);
+        });
+      });
+
+      // One-Click Copy Email (uses execCommand fallback for full compatibility)
+      copyEmailBtn.addEventListener('click', () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = EMAIL_ADDRESS;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (copied) {
+          showSnackbar('Email copied: ' + EMAIL_ADDRESS);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL_ADDRESS)
+            .then(() => showSnackbar('Email copied: ' + EMAIL_ADDRESS))
+            .catch(() => showSnackbar('Email: ' + EMAIL_ADDRESS));
+        } else {
+          showSnackbar('Email: ' + EMAIL_ADDRESS);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
